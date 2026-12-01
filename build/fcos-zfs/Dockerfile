@@ -39,19 +39,18 @@ FROM ${BASE_IMAGE}
 
 # ZFS
 # We install a bunch of RPMs, probably more than needed
+# rpm-ostree refuses to run in a container build since FCOS 45; dnf5 is used instead.
 COPY --from=builder /zfs/*.rpm /zfs/
 RUN rm \
       /zfs/*devel*.rpm \
       /zfs/zfs-test*.rpm \
-    && rpm-ostree install \
+    && dnf5 install -y \
       /zfs/*.$(rpm -qa kernel --queryformat '%{ARCH}').rpm \
+      hdparm \
     # Auto-load ZFS module
     && depmod -a "$(rpm -qa kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" \
     && echo "zfs" > /etc/modules-load.d/zfs.conf \
     # We don't want any files on /var
-    && rm -rf /var/lib/pcp \
-    && ostree container commit
-
-# Add hdparm
-RUN rpm-ostree install hdparm \
-    && ostree container commit
+    && dnf5 clean all \
+    && rm -rf /var/lib/pcp /var/lib/dnf /var/log/dnf5.log* /var/cache/* /tmp/* \
+    && bootc container lint

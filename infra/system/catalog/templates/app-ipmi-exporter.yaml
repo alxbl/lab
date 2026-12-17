@@ -1,0 +1,17 @@
+# Fan, temperature and power metrics read from the iLO of tachyon (infra/system/ipmi-exporter).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ipmi-exporter
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    server: {{ .Values.spec.destination.server }}
+    namespace: monitoring
+  project: system
+  source:
+    path: infra/system/ipmi-exporter
+    repoURL: {{ .Values.spec.source.repoURL }}
+    targetRevision: {{ .Values.spec.source.targetRevision }}

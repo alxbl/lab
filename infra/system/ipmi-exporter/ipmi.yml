@@ -1,0 +1,7 @@
+# Module used by the local /metrics scrape. `sel` stays off: the iLO event log is full and static.
+modules:
+  default:
+    collectors:
+    - ipmi
+    - dcmi
+    - chassis

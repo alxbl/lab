@@ -1,0 +1,37 @@
+name: "Build ilo-fans image"
+
+on:
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      # This is used to complete the identity challenge
+      # with sigstore/fulcio when running outside of PRs.
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # https://github.com/docker/login-action
+      - name: Log into registry ${{ env.REGISTRY }}
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build ilo-fans
+        uses: ./.github/actions/build-and-sign
+        with:
+          registry: ${{ env.REGISTRY }}
+          image: ${{ github.actor }}/ilo-fans
+          dockerfile: build/ilo-fans/ilo-fans.Dockerfile
+          context: build/ilo-fans

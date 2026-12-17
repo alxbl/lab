@@ -1,0 +1,7 @@
+Fan 1            | 35h | ok  |  7.1 | 6.27 percent, Transition to Running
+Fan 2            | 36h | ok  |  7.2 | 6.27 percent, Transition to Running
+Fan 3            | 37h | ok  |  7.3 | 6.27 percent, Transition to Running
+Fan 4            | 38h | ok  |  7.4 | 34.50 percent, Transition to Running
+Fan 5            | 39h | ok  |  7.5 | 43.12 percent, Transition to Running
+Fan 6            | 3Ah | ok  |  7.6 | 43.12 percent, Transition to Running
+Fans             | 3Fh | ok  |  7.7 | Fully Redundant

@@ -5,6 +5,7 @@ resources:
 - deployment.yaml
 - service.yaml
 - servicemonitor.yaml
+- ilo-fans.yaml
 configMapGenerator:
 - name: ipmi-exporter
   files:

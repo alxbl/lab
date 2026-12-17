@@ -9,7 +9,7 @@ TMP=$(mktemp -d)
 trap 'kill "${PID:-}" 2>/dev/null || true; rm -rf "$TMP"' EXIT
 mkdir "$TMP/bin"
 
-python3 -I - "$ROOT/build/ilo-fans/ilo_fans.py" "$FIXTURE" <<'PY'
+python3 -I -B - "$ROOT/build/ilo-fans/ilo_fans.py" "$FIXTURE" <<'PY'
 import importlib.util, sys
 
 spec = importlib.util.spec_from_file_location("ilo_fans", sys.argv[1])
@@ -40,7 +40,7 @@ cat >"$TMP/bin/ipmitool" <<STUB
 cat "$FIXTURE"
 STUB
 chmod +x "$TMP/bin/ipmitool"
-PATH="$TMP/bin:$PATH" LISTEN="127.0.0.1:$PORT" python3 -I "$ROOT/build/ilo-fans/ilo_fans.py" 2>"$TMP/err" &
+PATH="$TMP/bin:$PATH" LISTEN="127.0.0.1:$PORT" python3 -I -B "$ROOT/build/ilo-fans/ilo_fans.py" 2>"$TMP/err" &
 PID=$!
 for _ in $(seq 50); do curl -s "http://127.0.0.1:$PORT/metrics" >/dev/null 2>&1 && break; sleep 0.1; done
 

@@ -15,4 +15,17 @@ grep -q 'secretName: ilo-fanctl' "$TMP/out.yaml" || { echo "FAIL: key secret"; e
 grep -q 'kubernetes.io/hostname: tachyon.lan' "$TMP/out.yaml" || { echo "FAIL: node pin"; exit 1; }
 grep -q 'type: Recreate' "$TMP/out.yaml" || { echo "FAIL: two controllers must never overlap"; exit 1; }
 grep -qx 'system/ilo-fanctl' "$ROOT/scripts/secrets.list" || { echo "FAIL: secrets.list"; exit 1; }
+# The secrets script prints the public key and nothing else on stdout, also when it creates the Secret.
+mkdir "$TMP/bin"
+cat >"$TMP/bin/kubectl" <<STUB
+#!/usr/bin/env bash
+case "\$*" in
+  *"create secret"*) echo "secret/ilo-fanctl created" ;;
+  *jsonpath*) printf 'ssh-rsa AAAA fanctl\n' | base64 ;;
+  *) exit 1 ;;
+esac
+STUB
+chmod +x "$TMP/bin/kubectl"
+out=$(PATH="$TMP/bin:$PATH" bash "$ROOT/scripts/ilo-fanctl-secrets")
+[[ $out == 'ssh-rsa AAAA fanctl' ]] || { echo "FAIL: ilo-fanctl-secrets stdout: $out"; exit 1; }
 echo "ilo-fanctl: ok"

@@ -26,8 +26,8 @@ spec:
       terminationGracePeriodSeconds: 90
       containers:
       - name: ilo-fanctl
-        # Built by .github/workflows/build-ilo-fanctl.yaml. TODO: pin by digest after its first run.
-        image: ghcr.io/alxbl/ilo-fanctl:latest
+        # Built by .github/workflows/build-ilo-fanctl.yaml.
+        image: ghcr.io/alxbl/ilo-fanctl:latest@sha256:4091713e7c08e71b09e958c14a6ded506076caeec5623c3abd7146577f32a3e2
         env:
         - name: ILO_HOST
           value: "10.0.100.1"

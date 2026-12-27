@@ -10,6 +10,7 @@ trap 'rm -rf "$TMP"' EXIT
 python3 -I -B "$ROOT/scripts/test/ilo_fanctl_test.py" "$ROOT"
 
 kubectl kustomize "$ROOT/infra/system/ilo-fanctl" >"$TMP/out.yaml"
+grep -qE 'image: ghcr.io/alxbl/ilo-fanctl(:[a-z]+)?@sha256:[0-9a-f]{64}$' "$TMP/out.yaml" || { echo "FAIL: digest pin"; exit 1; }
 grep -q 'secretName: ilo-fanctl' "$TMP/out.yaml" || { echo "FAIL: key secret"; exit 1; }
 grep -q 'kubernetes.io/hostname: tachyon.lan' "$TMP/out.yaml" || { echo "FAIL: node pin"; exit 1; }
 grep -q 'type: Recreate' "$TMP/out.yaml" || { echo "FAIL: two controllers must never overlap"; exit 1; }

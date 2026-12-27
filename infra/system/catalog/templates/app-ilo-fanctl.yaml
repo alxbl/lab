@@ -1,0 +1,17 @@
+# Fan control for the patched iLO of tachyon (infra/system/ilo-fanctl).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ilo-fanctl
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    server: {{ .Values.spec.destination.server }}
+    namespace: system
+  project: system
+  source:
+    path: infra/system/ilo-fanctl
+    repoURL: {{ .Values.spec.source.repoURL }}
+    targetRevision: {{ .Values.spec.source.targetRevision }}
